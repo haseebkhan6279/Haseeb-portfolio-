@@ -61,7 +61,7 @@ export default function WorkGrid() {
             })}
           </div>
         </LayoutGroup>
-        <label className="flex h-10 items-center gap-2 rounded-full border border-line-strong bg-surface px-3 text-[13px] lg:w-72 lg:shrink-0">
+        <label className="flex h-10 items-center gap-2 rounded-full border border-line-strong bg-surface px-3 text-base lg:w-72 lg:shrink-0">
           <Search size={15} className="text-muted" />
           <input
             value={query}

@@ -20,7 +20,7 @@ function Row({ group }: { group: Group }) {
         <div>
           <h3 className="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-none">{group.title}</h3>
           <p className="mt-2.5 text-fg-2">
-            {group.projects.length} projects. {group.blurb}
+            {group.blurb}
           </p>
         </div>
         <div className="flex items-center gap-2">

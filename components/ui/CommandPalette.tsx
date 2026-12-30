@@ -2,7 +2,7 @@
 
 import { Command } from "cmdk";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Copy, FileText, FolderKanban, Home, Mail, Newspaper, User } from "lucide-react";
+import { ArrowUpRight, Copy, FileText, FolderKanban, Home, Mail, Newspaper, Search, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { CONTACT, PROFILE } from "@/data/site";
@@ -77,7 +77,8 @@ export default function CommandPalette() {
             >
               <Command label="Command menu" loop>
                 <div className="flex items-center gap-3 border-b border-line px-4">
-                  <span className="font-mono text-xs text-accent">⌘K</span>
+                  <Search size={18} aria-hidden className="shrink-0 text-muted pointer-fine:hidden" />
+                  <span className="hidden font-mono text-xs text-accent pointer-fine:inline">⌘K</span>
                   <Command.Input
                     autoFocus
                     placeholder="Search projects or pages…"

@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import LoopVideo from "@/components/ui/LoopVideo";
@@ -47,8 +47,13 @@ export default async function ProjectPage({ params }: Props) {
     [
       "Live site",
       p.url ? (
-        <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">
-          {liveHost(p.url)} <ArrowUpRight size={14} />
+        <a href={p.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 [overflow-wrap:anywhere]">
+          {liveHost(p.url).split(".").map((part, i) => (
+            <Fragment key={i}>
+              {i ? <><wbr />.</> : null}
+              {part}
+            </Fragment>
+          ))} <ArrowUpRight size={14} className="inline" />
         </a>
       ) : (
         "Private / in progress"
@@ -64,13 +69,13 @@ export default async function ProjectPage({ params }: Props) {
             <ArrowLeft size={15} /> All work
           </Link>
           <p className="kicker mt-8">{p.categories.join(", ")}</p>
-          <h1 className="h-display mt-4">{p.name}</h1>
+          <h1 className="h-display mt-4 text-[min(9.6vw,clamp(2.6rem,6.6vw,6rem))]">{p.name}</h1>
           <p className="mt-4 text-[clamp(1.05rem,2vw,1.4rem)] text-fg-2">{p.tagline}</p>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line text-sm sm:grid-cols-4">
               {meta.map(([k, v]) => (
-                <div key={k} className="p-4">
+                <div key={k} className="min-w-0 p-4">
                   <dt className="text-sm opacity-80">{k}</dt>
                   <dd className="mt-1 text-fg">{v}</dd>
                 </div>
@@ -215,10 +220,10 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       <Link href={`/work/${next.slug}`} className="group block border-t border-line" data-cursor="Next">
-        <div className="shell flex items-end justify-between gap-6 py-20">
-          <div>
+        <div className="shell flex items-end justify-between gap-4 py-20 sm:gap-6">
+          <div className="min-w-0">
             <p className="kicker">Next project</p>
-            <p className="mt-3 font-display text-[clamp(2.2rem,6vw,5rem)] leading-none tracking-tight transition-colors group-hover:text-accent">
+            <p className="mt-3 font-display text-[min(7.2vw,clamp(2.2rem,6vw,5rem))] leading-none [overflow-wrap:anywhere] tracking-tight transition-colors group-hover:text-accent">
               {next.name}
             </p>
             <p className="mt-3 text-muted">{next.tagline}</p>
