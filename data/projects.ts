@@ -52,7 +52,7 @@ const RAW_PROJECTS: Project[] = [
   },
   {
     slug: "vellay",
-    name: "Vellay",
+    name: "VELAY",
     tagline: "Book sports venues online",
     description:
       "A multi-tenant booking SaaS for sports venues in Pakistan. Each venue is its own tenant, and owners run courts from a dashboard. Players find venues on a map, pick a time and book — on the web or on their phone.",
@@ -82,7 +82,7 @@ const RAW_PROJECTS: Project[] = [
       "Pay with cash, bank transfer, JazzCash or EasyPaisa",
     ],
     caseStudy: {
-      client: "Vellay",
+      client: "VELAY",
       industry: "Sports & Recreation",
       problem:
         "Venue owners ran bookings from spreadsheets and phone calls, with no view of revenue — and players had no way to see which courts were free.",
@@ -752,9 +752,9 @@ const RAW_PROJECTS: Project[] = [
     tagline: "Design, printing and packaging studio",
     description: "Company site for a Lahore printing and packaging studio, covering its services, clients and team.",
     categories: ["Websites"],
-    status: "Live",
+    status: "Client delivery",
     role: "Built with a teammate",
-    url: "https://thecolorwings.com",
+    // Site times out often. When its hosting is fixed, set status to "Live" and restore: url: "https://thecolorwings.com",
     image: `${S}/colorwings-1.webp`,
     gallery: [`${S}/colorwings-2.webp`],
     stack: ["Next.js", "GSAP", "Lenis", "TypeScript"],

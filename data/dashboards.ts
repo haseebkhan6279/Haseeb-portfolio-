@@ -18,7 +18,7 @@ export type Dashboard = {
 
 export const DASHBOARDS: Dashboard[] = [
   {
-    name: "Vellay Console",
+    name: "VELAY Console",
     product: "Sports venue SaaS",
     summary:
       "Venue owners run every court from one console — live bookings, payments, cancellations and revenue per sport and facility.",

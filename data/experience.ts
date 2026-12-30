@@ -55,14 +55,14 @@ export const EXPERIENCE: Experience[] = [
         period: "Jan 2025 — Present",
         points: [
           "Cab.uk — UK airport transfer booking platform covering 4,000+ routes and 19 airports",
-          "Vellay — two-sided sports venue booking SaaS with web, mobile and owner dashboard",
+          "VELAY — two-sided sports venue booking SaaS with web, mobile and owner dashboard",
           "Buy4Low — e-commerce store, admin and ~3,200 SEO landing pages, live in 2 days",
           "DEGN — real-time crypto trading dApp with wallet connect and live charts",
           "Court Chuno — React Native pitch booking app with real-time chat",
         ],
         links: [
           { label: "Cab.uk", href: "https://www.ukairporttaxitransfers.co.uk" },
-          { label: "Vellay", href: "https://vellay.pro" },
+          { label: "VELAY", href: "https://vellay.pro" },
           { label: "Buy4Low", href: "https://buy4low.com" },
           { label: "DEGN", href: "https://degn.app" },
           { label: "Court Chuno", href: "https://court-chuno.web.app" },
