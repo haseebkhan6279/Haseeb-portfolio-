@@ -40,7 +40,7 @@ export default function Preloader() {
         >
           <div className="text-center">
             <p className="font-display text-5xl tracking-tight">{PROFILE.displayName}</p>
-            <p className="mt-3 text-xs uppercase tracking-[0.2em] text-muted">{PROFILE.studio}</p>
+            <p className="mt-3 text-xs tracking-[0.2em] text-muted">{PROFILE.studio}</p>
           </div>
         </motion.div>
       ) : null}

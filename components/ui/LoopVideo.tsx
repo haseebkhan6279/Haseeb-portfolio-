@@ -1,30 +1,40 @@
 "use client";
 
-import { forwardRef, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
-type Props = Omit<React.VideoHTMLAttributes<HTMLVideoElement>, "loop"> & {
+type Props = Omit<React.VideoHTMLAttributes<HTMLVideoElement>, "loop" | "autoPlay"> & {
   /** Second to start (and loop back to), skipping blank page-load frames. */
   start?: number;
+  /** Plays only while on screen, so hidden videos cost nothing. */
+  autoPlay?: boolean;
 };
 
 /** Muted video that always plays from `start` and loops back to it instead of 0. */
-const LoopVideo = forwardRef<HTMLVideoElement, Props>(function LoopVideo({ start = 0, ...rest }, ref) {
+const LoopVideo = forwardRef<HTMLVideoElement, Props>(function LoopVideo({ start = 0, autoPlay, ...rest }, ref) {
   const el = useRef<HTMLVideoElement>(null);
   useImperativeHandle(ref, () => el.current!);
+
+  useEffect(() => {
+    const v = el.current;
+    if (!autoPlay || !v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [autoPlay]);
 
   return (
     <video
       ref={el}
       muted
       playsInline
+      preload={autoPlay ? "metadata" : undefined}
       {...rest}
       onLoadedMetadata={(e) => {
         if (e.currentTarget.currentTime < start) e.currentTarget.currentTime = start;
         rest.onLoadedMetadata?.(e);
-      }}
-      onTimeUpdate={(e) => {
-        const v = e.currentTarget;
-        if (v.currentTime < start - 0.05) v.currentTime = start;
       }}
       onEnded={(e) => {
         const v = e.currentTarget;

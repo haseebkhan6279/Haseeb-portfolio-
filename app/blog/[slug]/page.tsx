@@ -40,7 +40,7 @@ export default async function BlogPostPage({ params }: Props) {
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
           <ArrowLeft size={16} /> All articles
         </Link>
-        <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[13px] text-muted">
           <span className="text-accent">{post.category}</span>
           <span aria-hidden>·</span>
           <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>

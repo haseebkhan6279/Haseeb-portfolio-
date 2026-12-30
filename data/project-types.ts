@@ -65,5 +65,7 @@ export type Project = {
   architecture?: string[];
   metrics?: { value: string; label: string }[];
   featured?: boolean;
+  /** Brand colour behind the project; `ink` means dark text reads better on it. Set in projects.ts. */
+  tint?: { bg: string; ink?: boolean };
   caseStudy?: ProjectCaseStudy;
 };

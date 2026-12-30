@@ -36,7 +36,7 @@ export const DASHBOARDS: Dashboard[] = [
     summary:
       "Clinics see how their AI receptionist performs — calls answered, bookings made and missed calls — then manage SMS, calendar, intake forms and the pipeline.",
     modules: ["Call analytics", "SMS inbox", "AI setup", "Calendar", "Intake forms", "Pipeline"],
-    url: "https://client-portal.zallo.ai/dashboard",
+    // Its HTTPS certificate was invalid on 2026-12-30. Restore url: "https://client-portal.zallo.ai/dashboard" when fixed.
     host: "client-portal.zallo.ai",
     image: "/images/dashboards/zallo-portal.webp",
     slug: "zallo",

@@ -21,7 +21,7 @@ export default function Experience() {
 
         <ol ref={list} className="relative lg:pl-12">
           <div aria-hidden className="absolute bottom-0 left-0 top-0 hidden w-px bg-line lg:block">
-            <motion.div style={{ scaleY: fill }} className="h-full w-full origin-top bg-[image:linear-gradient(to_bottom,#fafafa,#a3a3a3,#525252)]" />
+            <motion.div style={{ scaleY: fill }} className="h-full w-full origin-top bg-[image:linear-gradient(to_bottom,var(--accent),var(--accent))]" />
           </div>
           {EXPERIENCE.map((xp, i) => {
             const current = xp.period.includes("Present");
@@ -34,9 +34,9 @@ export default function Experience() {
                 transition={{ duration: 0.8, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 className="relative grid gap-5 border-t border-line py-10 sm:py-12 lg:grid-cols-[260px_1fr] lg:gap-14"
               >
-                <span aria-hidden className={`absolute -left-12 top-11 hidden h-3 w-3 -translate-x-1/2 rounded-full border-2 border-bg lg:block ${current ? "bg-accent-2 shadow-[0_0_0_6px_rgb(255_122_89/0.18)]" : "bg-accent"}`} />
+                <span aria-hidden className={`absolute -left-12 top-11 hidden h-3 w-3 -translate-x-1/2 rounded-full border-2 border-bg lg:block ${current ? "bg-accent-2 shadow-[0_0_0_6px_var(--accent-soft)]" : "bg-accent"}`} />
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">{xp.period}</p>
+                  <p className="font-mono text-xs text-muted">{xp.period}</p>
                   <p className="mt-3 font-display text-[2rem] leading-none tracking-[-0.035em]">{xp.company}</p>
                   <p className="mt-2 text-sm text-fg-2">{xp.type}</p>
                   {current ? (
@@ -82,7 +82,7 @@ export default function Experience() {
                   {xp.stack ? (
                     <div className="mt-6 flex flex-wrap gap-1.5">
                       {xp.stack.map((s) => (
-                        <span key={s} className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[11px] text-fg-2">
+                        <span key={s} className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[13px] text-fg-2">
                           {s}
                         </span>
                       ))}

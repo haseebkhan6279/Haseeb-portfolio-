@@ -30,7 +30,7 @@ export function WorkFan({ items, stats }: { items: FanItem[]; stats: [string, st
           return (
             <motion.div
               key={p.slug}
-              className="absolute inset-x-[8%] top-[10%] aspect-[16/10] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_60px_-25px_rgb(0_0_0/0.9)]"
+              className="absolute inset-x-[8%] top-[10%] aspect-[16/10] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_60px_-25px_rgb(13_16_32/0.4)]"
               style={{ zIndex: pose.z }}
               initial={{ opacity: 0, y: 60, rotate: 0 }}
               animate={{ opacity: 1, y: pose.y, rotate: pose.rotate, x: pose.x }}
@@ -73,13 +73,13 @@ export function PortraitAside({ photo }: { photo: string | null }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1.1, delay: 0.2, ease }}
     >
-      <div aria-hidden className="absolute -inset-5 rounded-[40px] border border-dashed border-line-strong" />
+      <div aria-hidden className="absolute -inset-5 hidden rounded-[40px] sm:block border border-dashed border-line-strong" />
       <div className="gradient-border relative aspect-[4/5] overflow-hidden rounded-[32px] bg-surface">
         <motion.div style={{ y: imgY }} className="absolute inset-[-10%_0]">
           {photo ? (
             <Image src={photo} alt={`${PROFILE.displayName}, ${PROFILE.role}`} fill preload sizes="380px" className="object-cover object-[64%_center]" />
           ) : (
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#2e2e2e,transparent_55%),radial-gradient(circle_at_80%_80%,#1c1c1c,transparent_50%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#b9bbff,transparent_55%),radial-gradient(circle_at_80%_80%,#8286ff,transparent_50%)]" />
           )}
         </motion.div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
@@ -92,9 +92,9 @@ export function PortraitAside({ photo }: { photo: string | null }) {
       </div>
       <motion.div
         style={{ y: chipY }}
-        className="absolute -left-6 top-10 rounded-2xl border border-line bg-surface/85 px-4 py-3 shadow-[var(--shadow)] backdrop-blur-xl"
+        className="absolute left-3 top-4 sm:-left-6 sm:top-10 rounded-2xl border border-line bg-surface/85 px-4 py-3 shadow-[var(--shadow)]"
       >
-        <p className="text-[11px] text-muted">Currently</p>
+        <p className="text-[13px] text-muted">Currently</p>
         <p className="text-sm font-semibold">Web Developer · Hypelet</p>
       </motion.div>
     </motion.div>
@@ -105,7 +105,7 @@ export function PortraitAside({ photo }: { photo: string | null }) {
 export function AvailabilityAside() {
   return (
     <motion.div
-      className="gradient-border relative overflow-hidden rounded-[28px] bg-surface/80 p-7 backdrop-blur-xl sm:p-8"
+      className="gradient-border relative overflow-hidden rounded-[28px] bg-surface/80 p-7 sm:p-8"
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1.1, delay: 0.2, ease }}
@@ -114,7 +114,7 @@ export function AvailabilityAside() {
       <p className="flex items-center gap-2.5 text-sm text-fg">
         <span className="status-dot" /> {PROFILE.availability}
       </p>
-      <p className="mt-6 text-xs uppercase tracking-[0.14em] text-muted">Right now in Lahore</p>
+      <p className="mt-6 text-xs text-muted">Right now in Lahore</p>
       <LocalTime className="text-gradient mt-1 block font-display text-[clamp(3rem,6vw,4.5rem)] leading-none tracking-[-0.04em]" />
       <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm text-fg-2">
         <li className="flex items-center gap-3">
@@ -148,7 +148,7 @@ export function LatestPostAside({ post }: { post: LatestPost }) {
         className="gradient-border group relative block overflow-hidden rounded-[28px] bg-surface p-7 sm:p-9"
       >
         <div aria-hidden className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#ffffff] opacity-[0.06] blur-[70px] transition-opacity duration-500 group-hover:opacity-[0.12]" />
-        <p className="relative flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-muted">
+        <p className="relative flex flex-wrap items-center gap-2 text-[13px] text-muted">
           <span className="rounded-full bg-[image:var(--gradient)] px-2.5 py-1 font-semibold text-accent-fg">Latest</span>
           <span className="text-accent">{post.category}</span> · {post.date} · {post.minutes} min
         </p>

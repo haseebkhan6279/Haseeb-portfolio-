@@ -30,11 +30,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        name="Contact"
         title="Let’s talk about"
         accent="your project."
         lede="Share the goal, timeline and budget. I’ll reply within 24 hours with a clear next step — usually a few questions or a call."
-        watermark="Hello"
         aside={<AvailabilityAside />}
       />
       <div className="shell grid min-w-0 gap-6 pb-28 lg:grid-cols-[1.45fr_1fr] lg:gap-8">
@@ -57,7 +55,7 @@ export default function ContactPage() {
                     <c.icon size={16} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{c.label}</span>
+                    <span className="block font-mono text-[13px] text-muted">{c.label}</span>
                     <span className="block truncate text-fg">{c.value}</span>
                   </span>
                 </span>

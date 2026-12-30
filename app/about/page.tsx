@@ -21,11 +21,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        name="About"
         title="Learned by"
         accent="building."
         lede="I build websites and apps for businesses. Computer Science graduate (UOL), Master’s in progress at ITU. Open to client work and full-time remote roles."
-        watermark="About"
         aside={<PortraitAside photo={getProfilePhoto()} />}
       />
       <StackMarquee />

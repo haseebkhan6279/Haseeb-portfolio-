@@ -6,6 +6,7 @@ export { PROJECT_CATEGORIES } from "./project-types";
 
 const W = "/images/work";
 const P = "/images/projects";
+const S = "/images/sites";
 
 const RAW_PROJECTS: Project[] = [
   /* ───────────────────────── Featured ───────────────────────── */
@@ -22,7 +23,6 @@ const RAW_PROJECTS: Project[] = [
     image: `${W}/buy4low.png`,
     gallery: [`${W}/buy4low-2.png`],
     stack: ["Next.js", "NestJS", "MongoDB", "JWT", "Vite", "React", "Vercel"],
-    featured: true,
     metrics: [
       { value: "~3,200", label: "Location pages" },
       { value: "2 days", label: "Idea to live site" },
@@ -56,13 +56,12 @@ const RAW_PROJECTS: Project[] = [
     tagline: "Book sports venues online",
     description:
       "A multi-tenant booking SaaS for sports venues in Pakistan. Each venue is its own tenant, and owners run courts from a dashboard. Players find venues on a map, pick a time and book — on the web or on their phone.",
-    categories: ["SaaS & Dashboards", "Booking & Marketplaces", "Mobile"],
+    categories: ["Booking & Marketplaces", "SaaS & Dashboards", "Mobile"],
     status: "Live",
     role: "I designed and built this",
     url: "https://vellay.pro",
-    image: `${P}/vellay-pro-20260616-1457.png`,
-    gallery: [`${P}/vellay-app.png`],
-    mediaFit: "contain",
+    image: `${S}/vellay-1.webp`,
+    gallery: [`${S}/vellay-2.webp`, `${S}/vellay-3.webp`],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Expo", "TanStack Query", "Zustand", "Google Maps"],
     featured: true,
     metrics: [
@@ -102,9 +101,9 @@ const RAW_PROJECTS: Project[] = [
     status: "Live",
     role: "I designed and built this",
     url: "https://www.ukairporttaxitransfers.co.uk",
-    image: `${P}/cab-uk.png`,
+    image: `${S}/cab-uk-1.webp`,
+    gallery: [`${S}/cab-uk-2.webp`],
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    featured: true,
     metrics: [
       { value: "4,000+", label: "Bookable routes" },
       { value: "19", label: "UK airports" },
@@ -138,7 +137,6 @@ const RAW_PROJECTS: Project[] = [
     url: "https://court-chuno.web.app",
     image: `${P}/court-chuno.png`,
     stack: ["React Native", "Firebase", "TypeScript", "Firestore", "FCM"],
-    featured: true,
     metrics: [
       { value: "iOS + Android", label: "One app for both" },
       { value: "Live chat", label: "Between players" },
@@ -169,9 +167,9 @@ const RAW_PROJECTS: Project[] = [
     role: "I designed and built this",
     url: "https://degn.app",
     github: "https://github.com/haseebkhan6279",
-    image: `${P}/degn-dapp.png`,
+    image: `${S}/degn-1.webp`,
+    gallery: [`${S}/degn-2.webp`],
     stack: ["Next.js", "NestJS", "MongoDB", "Web3.js", "Jupiter API", "JWT", "Recharts"],
-    featured: true,
     architecture: [
       "The trading screens — connect a wallet, swap tokens, watch charts",
       "The backend — accounts, history and market data",
@@ -204,7 +202,6 @@ const RAW_PROJECTS: Project[] = [
     image: `${W}/ostello.png`,
     gallery: [`${W}/ostello-dashboard.png`, `${W}/ostello-2.png`],
     stack: ["Next.js 16", "React 19", "Vite", "TypeScript", "Tailwind CSS v4", "OpenAPI", "MSW"],
-    featured: true,
     metrics: [
       { value: "12", label: "Staff modules" },
       { value: "45s", label: "Bed map refresh" },
@@ -243,7 +240,6 @@ const RAW_PROJECTS: Project[] = [
     image: `${W}/zallo.png`,
     gallery: [`${W}/zallo-2.png`],
     stack: ["Next.js", "NestJS", "Supabase", "Expo", "React Native", "TypeScript", "Docker"],
-    featured: true,
     architecture: [
       "Website — explains the AI receptionist and captures demos",
       "CRM — a dashboard for teams to manage leads (each company stays separate)",
@@ -290,10 +286,11 @@ const RAW_PROJECTS: Project[] = [
     description:
       "Multi-tenant SaaS for manpower agencies, already running in production for Rukn Al Rayan, a UAE contractor, on its own domain. One approved timesheet drives both payroll and invoicing, with each agency kept separate.",
     categories: ["SaaS & Dashboards"],
-    status: "In development",
+    status: "Live",
     role: "I designed and built this",
-    image: `${W}/manpowerhub.png`,
-    gallery: [`${W}/manpowerhub-2.png`],
+    url: "https://mp.tekvers.com",
+    image: `${S}/manpowerhub-1.webp`,
+    gallery: [`${S}/manpowerhub-2.webp`],
     stack: ["Next.js 15", "NestJS", "PostgreSQL", "Redis", "Docker", "Stripe", "Tailwind CSS v4"],
     architecture: [
       "Public site plus portals for the agency, clients, workers and suppliers",
@@ -311,15 +308,16 @@ const RAW_PROJECTS: Project[] = [
   },
   {
     slug: "hostelos",
-    name: "HostelOS",
+    name: "Tekvers HMS",
     tagline: "Hostel software — product website",
     description:
       "Marketing site for hostel management software: admissions, beds, billing, maintenance and security in one product — with a live bed-map demo on the homepage.",
     categories: ["SaaS & Dashboards", "Websites"],
-    status: "Client delivery",
+    status: "Live",
     role: "I built the website",
-    image: `${W}/hostelos.png`,
-    gallery: [`${W}/hostelos-2.png`],
+    url: "https://hms.tekvers.com",
+    image: `${S}/tekvers-hms-1.webp`,
+    gallery: [`${S}/tekvers-hms-2.webp`],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "CSS animation"],
     highlights: [
       "Animated product demo: floor-by-floor bed map with live activity",
@@ -340,6 +338,7 @@ const RAW_PROJECTS: Project[] = [
     image: `${W}/voxdesk.png`,
     gallery: [`${W}/voxdesk-2.png`],
     stack: ["Next.js 16", "TypeScript", "GSAP", "Lenis", "Framer Motion", "Embla"],
+    featured: true,
     highlights: [
       "Scroll stories, a horizontal gallery and stacking cards",
       "Live brand switcher showing the white-label dashboard",
@@ -349,15 +348,16 @@ const RAW_PROJECTS: Project[] = [
   },
   {
     slug: "aureon-lims",
-    name: "Aureon LIMS",
+    name: "Tekvers LIMS",
     tagline: "Lab software — marketing website",
     description:
       "A website for an enterprise lab system, written carefully for regulated buyers, with a clear path to request a demo.",
     categories: ["Websites", "SaaS & Dashboards"],
-    status: "Client delivery",
+    status: "Live",
     role: "I built the website",
-    image: `${W}/aureon-lims.png`,
-    gallery: [`${W}/aureon-lims-2.png`],
+    url: "https://lims.tekvers.com",
+    image: `${S}/tekvers-lims-1.webp`,
+    gallery: [`${S}/tekvers-lims-2.webp`],
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     highlights: [
       "Product, solutions and compliance pages for regulated labs",
@@ -396,10 +396,11 @@ const RAW_PROJECTS: Project[] = [
     description:
       "A white-and-gold online shop for a Pakistani couture label, with an admin for collections, products and orders.",
     categories: ["E-commerce"],
-    status: "Client delivery",
+    status: "Live",
     role: "I designed and built this",
-    image: `${W}/hajar.png`,
-    gallery: [`${W}/hajar-2.png`],
+    url: "https://hajar.pk",
+    image: `${S}/hajar-1.webp`,
+    gallery: [`${S}/hajar-2.webp`],
     stack: ["Next.js 15", "NestJS", "MongoDB", "Cloudinary", "TanStack Query", "ApexCharts"],
     architecture: [
       "The shop — collections, products and checkout",
@@ -439,8 +440,9 @@ const RAW_PROJECTS: Project[] = [
     description:
       "Company website for a lubricants brand. Products and blog posts are managed from an admin dashboard.",
     categories: ["Websites", "SaaS & Dashboards"],
-    status: "Client delivery",
+    status: "Live",
     role: "I designed and built this",
+    url: "https://s-oil-corporate.vercel.app",
     image: `${W}/soil.png`,
     gallery: [`${W}/soil-2.png`],
     stack: ["Next.js 16", "React 19", "NestJS 11", "MongoDB", "JWT", "Vite"],
@@ -499,7 +501,9 @@ const RAW_PROJECTS: Project[] = [
     status: "Live",
     role: "I designed and built this",
     url: "https://gtestates.com.pk/",
-    image: `${P}/gt-estate-20260616-1456.png`,
+    image: `${S}/gt-estate-1.webp`,
+    gallery: [`${S}/gt-estate-2.webp`, `${S}/gt-estate-3.webp`],
+    featured: true,
     stack: ["Next.js", "Express", "GSAP", "Lenis", "Framer Motion", "Swiper"],
     highlights: [
       "Projects and gallery loaded from the admin",
@@ -559,9 +563,9 @@ const RAW_PROJECTS: Project[] = [
     tagline: "Tax consultancy and trading",
     description: "Company site with consultation requests, quotes and service pages.",
     categories: ["Websites"],
-    status: "Live",
+    status: "Client delivery",
     role: "I built the website",
-    url: "https://softlogixconsultancy.com",
+    // Site was unreachable on 2026-12-30. Restore url: "https://softlogixconsultancy.com" and status "Live" when it is back.
     image: `${P}/softlogix.png`,
     stack: ["Next.js", "React", "Tailwind CSS"],
     highlights: ["Consultation requests", "Industries served", "Team profiles", "Contact forms"],
@@ -592,37 +596,270 @@ const RAW_PROJECTS: Project[] = [
     stack: ["Next.js", "React", "Node.js"],
     highlights: ["Services and portfolio", "Tools used", "FAQ", "Scroll animations"],
   },
+  /* ───────────────────────── Tekvers products and recent client work ───────────────────────── */
+  {
+    slug: "getyourstorelive",
+    name: "GetYourStoreLive",
+    tagline: "Launch an online store without code",
+    description:
+      "A platform where any shop can open its own online store: pick a look, add products and take orders on its own domain, with card payments or cash on delivery.",
+    categories: ["E-commerce", "SaaS & Dashboards"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://getyourstorelive.com",
+    image: `${S}/getyourstorelive-1.webp`,
+    gallery: [`${S}/getyourstorelive-2.webp`, `${S}/getyourstorelive-3.webp`],
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Stripe", "Claude API", "GSAP", "Docker"],
+    featured: true,
+    architecture: [
+      "Storefront — one app that serves every shop on its own domain",
+      "Dashboard — owners manage products, orders and design",
+      "API — picks the right store from the web address, so shops stay separate",
+      "Website — explains the product and signs new shops up",
+    ],
+    highlights: [
+      "Each shop gets its own design, products and web address",
+      "Card payments through Stripe, or cash on delivery",
+      "Import products from a spreadsheet, with AI matching the columns",
+      "HTTPS is set up automatically for every store",
+    ],
+  },
+  {
+    slug: "tekvers-tms",
+    name: "Tekvers TMS",
+    tagline: "Tasks, checklists and chat for operations teams",
+    description:
+      "Software for maintenance and plant teams. Supervisors assign work, technicians complete checklists with photos and signatures on their phone, and managers see what is late.",
+    categories: ["SaaS & Dashboards", "Mobile"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://tms.tekvers.com",
+    image: `${S}/tekvers-tms-1.webp`,
+    gallery: [`${S}/tekvers-tms-2.webp`, `${S}/tekvers-tms-3.webp`],
+    stack: ["Next.js", "React Native", "Expo", "Go", "GraphQL", "PostgreSQL", "Prisma"],
+    featured: true,
+    architecture: [
+      "Web app — sites, people, roles, assets and reports",
+      "Phone app — tasks, checklists, chat and notifications",
+      "API — Go and GraphQL, shared by the web and phone apps",
+      "Data — each company is kept separate inside PostgreSQL",
+    ],
+    highlights: [
+      "Tasks with milestones, approvals and delay tracking",
+      "On-site checklists with photos and signatures",
+      "Team chat and announcements next to the work",
+      "Android app plus a full web dashboard",
+    ],
+  },
+  {
+    slug: "tekvers-erp",
+    name: "Tekvers ERP",
+    tagline: "One system for the whole business",
+    description:
+      "An ERP that connects sales, stock, purchasing, manufacturing, finance, HR and payroll, so an order moves from first enquiry to posted invoice without being typed twice.",
+    categories: ["SaaS & Dashboards"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://erp.tekvers.com",
+    image: `${S}/tekvers-erp-1.webp`,
+    gallery: [`${S}/tekvers-erp-2.webp`, `${S}/tekvers-erp-3.webp`],
+    stack: ["React", "TypeScript", "Vite", "TanStack Query", "Recharts", "Next.js", "Three.js"],
+    featured: true,
+    metrics: [
+      { value: "12", label: "Modules" },
+      { value: "181", label: "Screens" },
+    ],
+    highlights: [
+      "Quotation, sales order, production, dispatch and invoice in one chain",
+      "Posted invoices go straight to the ledger",
+      "Screens are described as data, so new ones are quick to add",
+      "Demo data you can explore from the website",
+    ],
+  },
+  {
+    slug: "field-sales",
+    name: "Tekvers Field Sales",
+    tagline: "Tells sales reps what to do at every shop",
+    description:
+      "An app for companies that sell through shops. Reps count stock and take orders, even without signal, and the system suggests what to order and which shops need attention.",
+    categories: ["SaaS & Dashboards", "Mobile"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://fieldsales.tekvers.com",
+    image: `${S}/field-sales-1.webp`,
+    gallery: [`${S}/field-sales-2.webp`],
+    stack: ["React Native", "Expo", "Go", "GraphQL", "React", "SQLite", "Leaflet"],
+    highlights: [
+      "Works offline and syncs when signal returns",
+      "Suggested order for each shop, based on its own sales",
+      "Follow an order from booking to delivery",
+      "Manager portal for routes, distributors and targets",
+    ],
+  },
+  {
+    slug: "buildos",
+    name: "BuildOS",
+    tagline: "Construction project management",
+    description:
+      "A platform for builders that joins projects, purchasing, stores, subcontractors and accounts, with a phone app for the site team. The website is live; the platform is still being built.",
+    categories: ["SaaS & Dashboards", "Mobile"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://pms.tekvers.com",
+    image: `${S}/buildos-1.webp`,
+    gallery: [`${S}/buildos-2.webp`],
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "Expo", "Docker"],
+    highlights: [
+      "Portals for the builder, its customers and its subcontractors",
+      "Purchasing, stock and accounts share the same records",
+      "Phone app for the crew on site",
+      "Each company's data is kept separate",
+    ],
+  },
+  {
+    slug: "mugs-and-bottles",
+    name: "Mugs & Bottles",
+    tagline: "Homeware shop delivering across Pakistan",
+    description:
+      "An online shop for tumblers, lunch boxes, beauty organisers and stationery, with cash on delivery nationwide and landing pages for the top 100 cities.",
+    categories: ["E-commerce"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://mugsandbottles.pk",
+    image: `${S}/mugs-and-bottles-1.webp`,
+    gallery: [`${S}/mugs-and-bottles-2.webp`],
+    stack: ["Next.js", "NestJS", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    highlights: ["Cash on delivery", "Local pages for 100 cities", "Departments, search and collections", "Built to be found on Google"],
+  },
+  {
+    slug: "exalted",
+    name: "Exalted",
+    tagline: "Industrial coding and packing equipment",
+    description:
+      "Company site and catalogue for a supplier of coding, inspection, labelling and pharma track-and-trace machines, with offices in Lahore and Karachi.",
+    categories: ["Websites"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://www.exalted.com.pk",
+    image: `${S}/exalted-1.webp`,
+    gallery: [`${S}/exalted-2.webp`],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "GSAP"],
+    highlights: ["About 31 products with their own pages", "Pages by solution, industry and technology", "Built-in visitor analytics", "Enquiries by email and WhatsApp"],
+  },
+  {
+    slug: "colorwings",
+    name: "Colorwings",
+    tagline: "Design, printing and packaging studio",
+    description: "Company site for a Lahore printing and packaging studio, covering its services, clients and team.",
+    categories: ["Websites"],
+    status: "Live",
+    role: "Built with a teammate",
+    url: "https://thecolorwings.com",
+    image: `${S}/colorwings-1.webp`,
+    gallery: [`${S}/colorwings-2.webp`],
+    stack: ["Next.js", "GSAP", "Lenis", "TypeScript"],
+    highlights: ["Service and client pages", "Scroll-led motion", "WhatsApp enquiries", "Structured data for search engines"],
+  },
+  {
+    slug: "veltrix",
+    name: "Veltrix Labs",
+    tagline: "Product studio website",
+    description: "A dark, motion-led site for a product studio, with case studies, services and a call booking path.",
+    categories: ["Websites"],
+    status: "Live",
+    role: "I designed and built this",
+    url: "https://veltrixlabs.live",
+    image: `${S}/veltrix-1.webp`,
+    gallery: [`${S}/veltrix-2.webp`],
+    stack: ["Next.js 16", "GSAP", "Lenis", "Motion", "Swiper"],
+    highlights: ["Filterable case studies", "Scroll and particle animation", "Services and process pages", "Call booking path"],
+  },
 ];
 
 /** Recorded previews in public/videos/<slug>.webm → second where real content starts (skips page-load frames). */
 const VIDEO_START: Record<string, number> = {
   "atlantic-devices": 1.5,
-  "aureon-lims": 3,
   "buy4low": 1.5,
   "cab-uk": 1.5,
   "court-chuno": 1,
   "degn": 4,
   "gt-estate": 4,
   "hajar": 3.5,
-  "hostelos": 1,
   "manpowerhub": 2,
   "ostello": 1.5,
   "reworrked": 5,
   "s-oil": 1,
   "splendid": 3,
-  "vellay": 1,
   "voxdesk": 8,
   "zallo": 8,
 };
 const PORTRAIT = new Set(["court-chuno"]);
 
-export const PROJECTS: Project[] = RAW_PROJECTS.map((p) =>
-  p.slug in VIDEO_START
-    ? { ...p, video: `/videos/${p.slug}.webm`, videoStart: VIDEO_START[p.slug], videoPortrait: PORTRAIT.has(p.slug) }
-    : p,
-);
+/** Display order, strongest interface first. Anything not listed keeps its catalogue order after these. */
+const ORDER = [
+  "getyourstorelive", "tekvers-tms", "vellay", "gt-estate", "voxdesk", "tekvers-erp",
+  "zallo", "hajar", "ostello", "field-sales", "reworrked", "buildos", "aureon-lims", "cab-uk", "veltrix",
+  "mugs-and-bottles", "manpowerhub", "hostelos", "splendid", "degn", "court-chuno", "atlantic-devices", "s-oil",
+];
+
+/** Each project's own colour: fills its scene on the home page and its case study header. */
+const TINTS: Record<string, { bg: string; ink?: boolean }> = {
+  getyourstorelive: { bg: "#0f5a45" },
+  "tekvers-tms": { bg: "#2036e8" },
+  vellay: { bg: "#a9efc3", ink: true },
+  "gt-estate": { bg: "#dca935", ink: true },
+  voxdesk: { bg: "#b8431c" },
+  "tekvers-erp": { bg: "#15173f" },
+  zallo: { bg: "#1d4a3d" },
+  hajar: { bg: "#d9c3cf", ink: true },
+  ostello: { bg: "#5a3a26" },
+  "field-sales": { bg: "#12183a" },
+  reworrked: { bg: "#2b2622" },
+  buildos: { bg: "#f08a2b", ink: true },
+  "aureon-lims": { bg: "#3a2fb0" },
+  "cab-uk": { bg: "#f0bd1c", ink: true },
+  veltrix: { bg: "#102a52" },
+  "mugs-and-bottles": { bg: "#24507a" },
+  manpowerhub: { bg: "#2563eb" },
+  hostelos: { bg: "#0f4a48" },
+  splendid: { bg: "#8f1717" },
+  degn: { bg: "#8a1466" },
+  "court-chuno": { bg: "#14693a" },
+  "atlantic-devices": { bg: "#ecd9b4", ink: true },
+  "s-oil": { bg: "#e6b120", ink: true },
+};
+const DEFAULT_TINT = { bg: "#2b2bff" };
+
+const rank = (slug: string) => {
+  const i = ORDER.indexOf(slug);
+  return i === -1 ? ORDER.length : i;
+};
+
+export const PROJECTS: Project[] = RAW_PROJECTS.map((p) => ({
+  ...p,
+  tint: TINTS[p.slug] ?? DEFAULT_TINT,
+  ...(p.slug in VIDEO_START
+    ? { video: `/videos/${p.slug}.webm`, videoStart: VIDEO_START[p.slug], videoPortrait: PORTRAIT.has(p.slug) }
+    : {}),
+})).sort((a, b) => rank(a.slug) - rank(b.slug));
 
 export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
+
+/** Home page groups. Every project appears once, under its main category. */
+export const PROJECT_GROUPS: { title: string; blurb: string; filter: ProjectCategory; projects: Project[] }[] = (
+  [
+    ["SaaS & dashboards", "Systems that teams log into every day.", ["SaaS & Dashboards"]],
+    ["Online stores", "Shops with checkout, and the admin behind them.", ["E-commerce"]],
+    ["Booking, mobile & Web3", "Venues, taxis, phone apps and trading.", ["Booking & Marketplaces", "Mobile", "Web3"]],
+    ["AI products", "Receptionists, coaches and trading bots.", ["AI"]],
+    ["Company websites", "Sites that explain a business and bring enquiries.", ["Websites"]],
+  ] as [string, string, ProjectCategory[]][]
+).map(([title, blurb, cats]) => ({
+  title,
+  blurb,
+  filter: cats[0],
+  projects: PROJECTS.filter((p) => cats.includes(p.categories[0])),
+}));
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);

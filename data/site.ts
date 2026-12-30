@@ -16,13 +16,10 @@ export const PROFILE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Work", href: "/#work" },
-  { label: "Projects", href: "/archive" },
-  { label: "SaaS", href: "/#dashboards" },
+  { label: "Work", href: "/work" },
+  { label: "Dashboards", href: "/#dashboards" },
   { label: "Services", href: "/#services" },
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Education", href: "/#education" },
+  { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
 ] as const;
 

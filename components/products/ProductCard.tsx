@@ -109,11 +109,11 @@ export default function ProductCard({
             className={`absolute inset-0 h-full w-full ${p.videoPortrait ? "object-contain" : "object-cover object-top"} transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
           />
         ) : null}
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white backdrop-blur">
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white">
           <Icon size={12} /> {p.categories[0]}
         </span>
         {p.url ? (
-          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 align-middle" />
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 align-middle" />
             Live site
           </span>
         ) : null}

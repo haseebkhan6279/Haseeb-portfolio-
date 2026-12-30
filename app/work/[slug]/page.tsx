@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
-import HeaderAtmosphere from "@/components/ui/HeaderAtmosphere";
 import { Reveal } from "@/components/ui/Reveal";
 import LoopVideo from "@/components/ui/LoopVideo";
 import Parallax from "@/components/work/Parallax";
@@ -40,7 +39,6 @@ export default async function ProjectPage({ params }: Props) {
   const p = getProject(slug);
   if (!p) notFound();
   const next = getAdjacentProject(slug);
-  const index = PROJECTS.findIndex((x) => x.slug === slug);
 
   const meta: [string, ReactNode][] = [
     ["What I did", p.role],
@@ -49,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
     [
       "Live site",
       p.url ? (
-        <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
+        <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">
           {liveHost(p.url)} <ArrowUpRight size={14} />
         </a>
       ) : (
@@ -60,23 +58,20 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      <header className="relative isolate overflow-hidden">
-        <HeaderAtmosphere watermark={p.name} />
-        <div className="shell relative pb-10 pt-28 sm:pt-36">
+      <header data-dark-top={p.tint?.ink ? undefined : ""} className={`relative pb-[14vw] ${p.tint?.ink ? "[--accent-hover:#3f465d] [--accent:#0d1020] [--fg-2:#0d1020] [--muted:#0d1020]" : "theme-ink [--fg-2:#fff] [--muted:#fff]"}`} style={{ backgroundColor: p.tint?.bg }}>
+        <div className="shell relative pb-10 pt-28 sm:pt-32">
           <Link href="/work" className="flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
             <ArrowLeft size={15} /> All work
           </Link>
-          <p className="kicker mt-8">
-            {String(index + 1).padStart(2, "0")} / {PROJECTS.length} · {p.categories.join(" · ")}
-          </p>
+          <p className="kicker mt-8">{p.categories.join(", ")}</p>
           <h1 className="h-display mt-4">{p.name}</h1>
           <p className="mt-4 text-[clamp(1.05rem,2vw,1.4rem)] text-fg-2">{p.tagline}</p>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line text-sm sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line text-sm sm:grid-cols-4">
               {meta.map(([k, v]) => (
-                <div key={k} className="bg-bg-2 p-4">
-                  <dt className="text-xs uppercase tracking-[0.12em] text-muted">{k}</dt>
+                <div key={k} className="p-4">
+                  <dt className="text-sm opacity-80">{k}</dt>
                   <dd className="mt-1 text-fg">{v}</dd>
                 </div>
               ))}
@@ -99,7 +94,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="shell">
+      <div className="shell relative -mt-[14vw]">
         <Parallax className="rounded-[24px]">
           <div className="overflow-hidden rounded-[24px] border border-line bg-surface shadow-[var(--shadow)]">
             <div className="relative aspect-[16/9] bg-bg">
@@ -140,11 +135,11 @@ export default async function ProjectPage({ params }: Props) {
             {p.caseStudy ? (
               <Reveal className="mt-10 space-y-4">
                 <div className="card p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">The problem</p>
+                  <p className="font-semibold">The problem</p>
                   <p className="mt-2 leading-relaxed text-fg-2">{p.caseStudy.problem}</p>
                 </div>
                 <div className="card p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">The solution</p>
+                  <p className="font-semibold">The solution</p>
                   <p className="mt-2 leading-relaxed text-fg-2">{p.caseStudy.solution}</p>
                 </div>
               </Reveal>

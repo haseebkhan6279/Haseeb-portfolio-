@@ -10,7 +10,7 @@ import Counter from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const LEVEL_BG = ["var(--surface-3)", "#404040", "#737373", "#a3a3a3", "#fafafa"];
+const LEVEL_BG = ["var(--surface-3)", "#b9bbff", "#8286ff", "#5053ff", "#2b2bff"];
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3178c6",
@@ -94,7 +94,7 @@ function GithubCard({ github }: { github: GithubProfile }) {
       <div className="mt-6">
         <Heatmap github={github} />
       </div>
-      <div className="mt-5 flex items-center justify-end gap-1.5 text-[11px] text-muted">
+      <div className="mt-5 flex items-center justify-end gap-1.5 text-[13px] text-muted">
         Less
         {LEVEL_BG.map((c) => (
           <span key={c} className="h-2.5 w-2.5 rounded-[2px]" style={{ background: c }} />
@@ -168,7 +168,7 @@ export default function ProfileCard({ github }: { github: GithubProfile | null }
             <dl className="mt-10 grid gap-x-8 sm:grid-cols-2">
               {FACTS.map(([k, v]) => (
                 <div key={k} className="border-t border-line py-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{k}</dt>
+                  <dt className="font-mono text-[13px] text-muted">{k}</dt>
                   <dd className="mt-1.5 text-fg">{v}</dd>
                 </div>
               ))}

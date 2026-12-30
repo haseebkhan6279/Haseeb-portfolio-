@@ -20,11 +20,9 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader
-        name={`Journal · ${posts.length} articles`}
         title="Notes from"
         accent="the work."
         lede="Practical write-ups on websites, speed, Google search, shops and automation."
-        watermark="Notes"
         aside={
           latest ? (
             <LatestPostAside

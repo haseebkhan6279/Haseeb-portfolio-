@@ -10,7 +10,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
       className="group card flex h-full flex-col gap-4 p-6 transition-colors hover:border-accent sm:p-7"
       data-cursor="Read"
     >
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-muted">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
         <span className="text-accent">{post.category}</span>
         <span aria-hidden>·</span>
         <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>

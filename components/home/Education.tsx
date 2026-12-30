@@ -12,7 +12,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 const ease = [0.16, 1, 0.3, 1] as const;
 // Oldest → newest, left to right.
 const JOURNEY = [...EDUCATION].reverse();
-const TINTS = ["#e5e5e5", "#d4d4d4", "#a3a3a3"];
+const TINTS = ["var(--accent)"];
 
 function monthIndex(ym: string) {
   const [y, m] = ym.split("-").map(Number);
@@ -51,7 +51,7 @@ function StageCard({ e, i }: { e: EducationItem; i: number }) {
 
       <div className="gradient-border relative mt-0 overflow-hidden rounded-[24px] bg-surface p-6 sm:p-7 lg:mt-6">
         <div aria-hidden className="absolute -right-16 -top-16 h-44 w-44 rounded-full opacity-[0.08] blur-[60px]" style={{ background: tint }} />
-        <p className="relative font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{e.period}</p>
+        <p className="relative font-mono text-[13px] text-muted">{e.period}</p>
         <h3 className="relative mt-3 font-display text-[1.45rem] leading-[1.1] tracking-[-0.03em]">{e.degree}</h3>
         <p className="relative mt-1.5 text-fg-2">{e.school}</p>
 
@@ -81,7 +81,7 @@ function StageCard({ e, i }: { e: EducationItem; i: number }) {
               className="group relative mt-5 flex items-center justify-between gap-3 rounded-2xl border border-line bg-bg/50 p-3.5 text-sm transition-colors hover:border-line-strong"
             >
               <span className="min-w-0">
-                <span className="block text-[11px] uppercase tracking-[0.12em] text-muted">Final-year thesis</span>
+                <span className="block text-[13px] text-muted">Final-year thesis</span>
                 <span className="mt-0.5 block truncate text-fg">{e.note.replace(/^Thesis:\s*/, "")}</span>
               </span>
               <ArrowUpRight size={16} className="shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-fg" />
@@ -158,7 +158,7 @@ export default function Education() {
         <div className="edu-list relative">
           {/* Journey line */}
           <div aria-hidden className="absolute bottom-6 left-6 top-6 w-px bg-line-strong lg:bottom-auto lg:left-6 lg:right-6 lg:top-6 lg:h-px lg:w-auto">
-            <div className="edu-line-fill h-full w-full origin-top bg-[image:linear-gradient(to_bottom,#fafafa,#a3a3a3,#525252)] lg:origin-left lg:bg-[image:linear-gradient(to_right,#fafafa,#a3a3a3,#525252)]" />
+            <div className="edu-line-fill h-full w-full origin-top bg-[image:linear-gradient(to_bottom,var(--accent),var(--accent))] lg:origin-left lg:bg-[image:linear-gradient(to_right,var(--accent),var(--accent))]" />
           </div>
           <ol className="relative grid gap-8 lg:grid-cols-3 lg:gap-6">
             {JOURNEY.map((e, i) => (
@@ -182,7 +182,7 @@ export default function Education() {
                   tiltMaxAngleX={10}
                   tiltMaxAngleY={10}
                   perspective={900}
-                  glareEnable
+                  glareEnable={false}
                   glareMaxOpacity={0.14}
                   glareColor="#ffffff"
                   glarePosition="all"

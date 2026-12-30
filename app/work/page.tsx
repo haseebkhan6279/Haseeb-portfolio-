@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { WorkFan } from "@/components/ui/HeaderAsides";
 import PageHeader from "@/components/ui/PageHeader";
 import WorkGrid from "@/components/work/WorkGrid";
@@ -14,7 +15,7 @@ export const metadata = buildPageMetadata({
 export default function WorkPage() {
   const live = PROJECTS.filter((p) => p.url).length;
   const saas = PROJECTS.filter((p) => p.categories.includes("SaaS & Dashboards")).length;
-  const fan = FEATURED_PROJECTS.filter((p) => ["vellay", "zallo", "ostello"].includes(p.slug)).map(({ slug, name, image, tagline }) => ({
+  const fan = FEATURED_PROJECTS.filter((p) => ["vellay", "tekvers-tms", "getyourstorelive"].includes(p.slug)).map(({ slug, name, image, tagline }) => ({
     slug,
     name,
     image,
@@ -23,11 +24,9 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
-        name={`Work · ${PROJECTS.length} projects`}
         title="Work you"
         accent="can open."
-        lede={`${live} of these have a live website. Open a card to visit the site, or read how it was built.`}
-        watermark="Work"
+        lede={`${PROJECTS.length} projects, best first. ${live} have a live site you can visit now.`}
         aside={
           <WorkFan
             items={fan}
@@ -40,7 +39,9 @@ export default function WorkPage() {
         }
       />
       <div className="shell pb-32">
-        <WorkGrid />
+        <Suspense>
+          <WorkGrid />
+        </Suspense>
       </div>
     </>
   );

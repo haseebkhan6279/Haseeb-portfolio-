@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import CommandPalette from "@/components/ui/CommandPalette";
-import Cursor from "@/components/ui/Cursor";
-import ScrollProgress from "@/components/ui/ScrollProgress";
 
 /** Drives Lenis from GSAP's ticker so ScrollTrigger and smooth scroll stay in lockstep. */
 function LenisGsapBridge() {
@@ -28,7 +26,7 @@ function LenisGsapBridge() {
     const id = window.setTimeout(() => {
       ScrollTrigger.refresh();
       // Honour /#section links once sections have their final height.
-      if (hash && document.querySelector(hash)) lenis.scrollTo(hash, { offset: -80, immediate: true });
+      if (hash && document.querySelector(hash)) lenis.scrollTo(hash, { offset: 0, immediate: true });
     }, 300);
     return () => window.clearTimeout(id);
   }, [pathname, lenis]);
@@ -38,11 +36,9 @@ function LenisGsapBridge() {
 
 export default function AppProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ReactLenis root options={{ autoRaf: false, lerp: 0.1, smoothWheel: true, anchors: { offset: -80 } }}>
+    <ReactLenis root options={{ autoRaf: false, lerp: 0.1, smoothWheel: true, anchors: { offset: 0 } }}>
       <LenisGsapBridge />
-      <ScrollProgress />
       <CommandPalette />
-      <Cursor />
       {children}
     </ReactLenis>
   );

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { LayoutGrid, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from "@/data/projects";
 import { CATEGORY_META } from "@/components/products/categoryIcons";
@@ -10,7 +11,8 @@ import ProductCard from "@/components/products/ProductCard";
 type Filter = ProjectCategory | "All";
 
 export default function WorkGrid() {
-  const [filter, setFilter] = useState<Filter>("All");
+  const fromUrl = useSearchParams().get("category");
+  const [filter, setFilter] = useState<Filter>(() => PROJECT_CATEGORIES.find((c) => c === fromUrl) ?? "All");
   const [query, setQuery] = useState("");
 
   const counts = useMemo(() => {
@@ -28,7 +30,7 @@ export default function WorkGrid() {
 
   return (
     <div>
-      <div className="sticky top-[4.75rem] z-30 mb-10 flex flex-col gap-3 border-y border-line bg-bg/80 py-3 backdrop-blur-xl sm:top-20 xl:flex-row xl:items-center xl:justify-between">
+      <div className="sticky top-0 z-30 mb-10 flex flex-col gap-3 border-y border-line bg-bg py-3 xl:flex-row xl:items-center xl:justify-between">
         <LayoutGroup>
           <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible" role="tablist" aria-label="Filter projects">
             {(["All", ...PROJECT_CATEGORIES] as Filter[]).map((c) => {

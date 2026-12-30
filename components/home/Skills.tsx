@@ -8,7 +8,7 @@ import { SKILL_GROUPS } from "@/data/experience";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 const ICONS: LucideIcon[] = [Layout, Server, Database, Smartphone, Boxes];
-const TINTS = ["#e5e5e5", "#d4d4d4", "#a3a3a3"];
+const TINTS = ["var(--accent)"];
 // Bento spans on large screens: the first group is the hero tile.
 const SPANS = ["lg:col-span-2 lg:row-span-2", "", "", "lg:col-span-2", ""];
 
@@ -40,7 +40,7 @@ export default function Skills() {
                   tiltMaxAngleX={7}
                   tiltMaxAngleY={7}
                   perspective={1100}
-                  glareEnable
+                  glareEnable={false}
                   glareMaxOpacity={0.12}
                   glareColor="#ffffff"
                   glarePosition="all"
@@ -68,7 +68,7 @@ export default function Skills() {
                       {g.items.map((s) => (
                         <span
                           key={s}
-                          className={`rounded-full border border-line bg-bg/50 text-fg-2 backdrop-blur transition-colors hover:border-[var(--t)] hover:text-fg ${
+                          className={`rounded-full border border-line bg-bg/50 text-fg-2 transition-colors hover:border-[var(--t)] hover:text-fg ${
                             big ? "px-4 py-2 text-[15px]" : "px-3 py-1.5 text-[13px]"
                           }`}
                           style={{ ["--t" as string]: tint }}

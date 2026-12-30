@@ -16,9 +16,9 @@ function BrowserBar({ host, tint }: { host: string; tint?: string }) {
   return (
     <div className="flex h-9 items-center gap-3 border-b border-line bg-surface-2/90 px-4">
       <span className="flex gap-1.5">
-        <i className="h-2.5 w-2.5 rounded-full bg-[#3f3f3f]" />
-        <i className="h-2.5 w-2.5 rounded-full bg-[#3f3f3f]" />
-        <i className="h-2.5 w-2.5 rounded-full bg-[#3f3f3f]" />
+        <i className="h-2.5 w-2.5 rounded-full bg-[#4a5178]" />
+        <i className="h-2.5 w-2.5 rounded-full bg-[#4a5178]" />
+        <i className="h-2.5 w-2.5 rounded-full bg-[#4a5178]" />
       </span>
       <span className="mx-auto flex min-w-0 items-center gap-1.5 rounded-md bg-bg/60 px-3 py-1 font-mono text-[11px] text-fg-2">
         <Lock size={10} style={{ color: tint }} />
@@ -55,7 +55,7 @@ function TenantBadge({ d }: { d: Dashboard }) {
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium"
-      style={{ borderColor: `${d.tint}66`, color: d.tint, background: `${d.tint}14` }}
+      style={{ borderColor: "var(--line-strong)", color: "var(--fg)", background: "transparent" }}
     >
       <Layers size={12} /> Multi-tenant SaaS
     </span>
@@ -66,7 +66,7 @@ function TenancyNote({ d, className = "" }: { d: Dashboard; className?: string }
   if (!d.tenancy) return null;
   return (
     <p className={`flex items-start gap-2 text-[13px] leading-snug text-fg-2 ${className}`}>
-      <span className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: d.tint }} />
+      <span className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "transparent" }} />
       {d.tenancy}
     </p>
   );
@@ -92,7 +92,7 @@ function DashboardCard({ d }: { d: Dashboard }) {
             <TenantBadge d={d} />
           </div>
         ) : null}
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: d.tint }}>
+        <p className="text-sm text-fg-2">
           {d.product}
         </p>
         <h3 className="mt-2 font-display text-2xl tracking-[-0.03em]">{d.name}</h3>
@@ -114,7 +114,7 @@ function DashboardCard({ d }: { d: Dashboard }) {
 }
 
 /**
- * Pinned showcase of the multi-tenant SaaS platforms (and one back office): the browser frame tilts up into view,
+ * Sticky showcase of the multi-tenant SaaS platforms (and one back office): the browser frame tilts up into view,
  * then each portal wipes in over the last as you scroll.
  */
 export default function Dashboards() {
@@ -131,7 +131,7 @@ export default function Dashboards() {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px) and (min-height: 600px)", () => {
         if (prefersReducedMotion()) return;
-        const pin = q<HTMLElement>(".dash-pin")[0];
+        const pin = q<HTMLElement>(".dash-track")[0];
         const frame = q<HTMLElement>(".dash-frame")[0];
         const shots = q<HTMLElement>(".dash-shot");
         if (!pin || !frame) return;
@@ -153,9 +153,8 @@ export default function Dashboards() {
           scrollTrigger: {
             trigger: pin,
             start: "top top",
-            end: () => `+=${(n - 1) * window.innerHeight * 0.85}`,
-            pin: true,
-            scrub: 0.6,
+            end: "bottom bottom",
+            scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => setActive(Math.min(n - 1, Math.round(self.progress * (n - 1)))),
           },
@@ -165,10 +164,10 @@ export default function Dashboards() {
         shots.forEach((shot, i) => {
           if (i === 0) return;
           const prev = shots[i - 1];
-          tl.fromTo(shot, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power1.inOut" }, i - 1)
-            .fromTo(shot.querySelector("img"), { yPercent: 14, scale: 1.12 }, { yPercent: 0, scale: 1, ease: "none" }, i - 1);
+          tl.fromTo(shot, { yPercent: 100, y: 0 }, { yPercent: 0, y: 0, ease: "power1.inOut" }, i - 1)
+            .fromTo(shot.querySelector("img"), { yPercent: -30 }, { yPercent: 0, ease: "power1.inOut" }, i - 1);
           if (prev) {
-            tl.to(prev.querySelector("img"), { yPercent: -8, scale: 1.06, ease: "none" }, i - 1).to(
+            tl.to(prev.querySelector("img"), { yPercent: -8, ease: "none" }, i - 1).to(
               prev.querySelector(".dash-dim"),
               { opacity: 0.6, ease: "none" },
               i - 1,
@@ -214,7 +213,8 @@ export default function Dashboards() {
       </div>
 
       {/* Desktop (tall enough to pin): scroll story with the info column beside the frame */}
-      <div className="dash-pin relative hidden h-svh flex-col overflow-hidden pb-6 pt-[5.5rem] pin:flex">
+      <div className="dash-track relative hidden pin:block" style={{ height: `${100 + (n - 1) * 85}svh` }}>
+      <div className="sticky top-0 flex h-svh flex-col overflow-hidden pb-6 pt-[5.5rem]">
         <div
           aria-hidden
           className="aurora left-[60%] top-1/2 h-[30rem] w-[50rem] -translate-x-1/2 -translate-y-1/3 opacity-[0.22] transition-colors duration-700"
@@ -263,7 +263,7 @@ export default function Dashboards() {
               <div key="badge" className="flex flex-wrap items-center gap-2">
                 <TenantBadge d={current} />
               </div>,
-              <p key="product" className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: current.tint }}>
+              <p key="product" className="mt-3 text-sm text-fg-2">
                 {current.product}
               </p>,
               <h3 key="name" className="mt-2 font-display text-[clamp(1.6rem,2.2vw,2.1rem)] leading-none tracking-[-0.035em]">
@@ -306,7 +306,7 @@ export default function Dashboards() {
                   <div
                     key={d.name}
                     className="dash-shot absolute inset-0 overflow-hidden"
-                    style={{ zIndex: i, clipPath: i === 0 ? undefined : "inset(100% 0% 0% 0%)" }}
+                    style={{ zIndex: i, transform: i === 0 ? undefined : "translateY(100%)" }}
                   >
                     <Image
                       src={d.image}
@@ -323,6 +323,7 @@ export default function Dashboards() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
